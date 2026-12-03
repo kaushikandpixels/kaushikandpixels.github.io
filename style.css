@@ -37,3 +37,18 @@ p{color:#c7bbd3;line-height:1.8}
 .legal h2{font-size:21px;margin-top:30px}
 footer{border-top:1px solid #ffffff15;text-align:center;margin-top:40px;font-size:12px;color:#ab9bbd}
 @media(max-width:600px){header,main,footer{padding:20px}.hero{padding:36px 0}.glass{padding:22px}nav{gap:12px}}
+
+/* KP BRAND */
+.brand{
+display:inline-flex;
+align-items:center;
+gap:12px;
+font-weight:750;
+letter-spacing:-0.7px;
+}
+.kp-logo{
+width:48px;
+height:48px;
+display:block;
+flex-shrink:0;
+}

@@ -13,7 +13,7 @@
   {
    "id": "whatsapp",
    "name": "WhatsApp chats",
-   "version": 3,
+   "version": 4,
    "packages": [
     "com.whatsapp"
    ],

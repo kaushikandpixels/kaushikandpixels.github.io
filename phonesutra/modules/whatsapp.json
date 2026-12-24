@@ -2,7 +2,7 @@
  "id": "whatsapp",
  "name": "WhatsApp chats",
  "icon": "💬",
- "version": 3,
+ "version": 4,
  "packages": [
   "com.whatsapp"
  ],
@@ -350,25 +350,24 @@
    {
     "do": "tap",
     "any": [
-     "Clear chat",
-     "चैट साफ़ करें",
-     "चैट साफ करें"
-    ],
-    "menu": true,
-    "optional": true,
-    "last": false
-   },
-   {
-    "do": "tap",
-    "any": [
      "More options",
      "Action overflow",
-     "More",
+     "More actions",
      "ज़्यादा विकल्प",
      "ज़्यादा विकल्प",
      "अधिक विकल्प",
-     "और विकल्प",
-     "More actions"
+     "और विकल्प"
+    ]
+   },
+   {
+    "do": "tap",
+    "any": [
+     "More",
+     "ज़्यादा",
+     "ज़्यादा",
+     "अधिक",
+     "और",
+     "और देखें"
     ],
     "optional": true
    },
@@ -376,10 +375,10 @@
     "do": "tap",
     "any": [
      "Clear chat",
+     "Clear chats",
      "चैट साफ़ करें",
      "चैट साफ करें"
-    ],
-    "optional": true
+    ]
    },
    {
     "do": "tap",

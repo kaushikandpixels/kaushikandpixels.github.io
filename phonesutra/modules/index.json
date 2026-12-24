@@ -3,7 +3,7 @@
   {
    "id": "photos",
    "name": "Google Photos",
-   "version": 2,
+   "version": 3,
    "packages": [
     "com.google.android.apps.photos"
    ],

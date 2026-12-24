@@ -2,11 +2,11 @@
  "id": "photos",
  "name": "Google Photos",
  "icon": "🖼",
- "version": 2,
+ "version": 3,
  "packages": [
   "com.google.android.apps.photos"
  ],
- "hint": "Search में Screenshots (या कोई album) खोलें",
+ "hint": "सब देखना हो तो सीधे ▶। सिर्फ़ Screenshots चाहिए तो पहले Search में खोलें",
  "recoverable": true,
  "warning": "हटी photo Photos के Bin में जाती है, और फ़ोन व cloud दोनों से हटती है।",
  "item": {
@@ -38,6 +38,114 @@
    "suggest": "review",
    "any": [
     "\\b20(0\\d|1\\d|2[0-4])\\b"
+   ]
+  },
+  {
+   "id": "m_jan",
+   "name": "जनवरी की photos",
+   "suggest": "review",
+   "any": [
+    "\\bjan(uary)?\\b",
+    "जन"
+   ]
+  },
+  {
+   "id": "m_feb",
+   "name": "फ़रवरी की photos",
+   "suggest": "review",
+   "any": [
+    "\\bfeb(ruary)?\\b",
+    "फ़र|फर"
+   ]
+  },
+  {
+   "id": "m_mar",
+   "name": "मार्च की photos",
+   "suggest": "review",
+   "any": [
+    "\\bmar(ch)?\\b",
+    "मार्च"
+   ]
+  },
+  {
+   "id": "m_apr",
+   "name": "अप्रैल की photos",
+   "suggest": "review",
+   "any": [
+    "\\bapr(il)?\\b",
+    "अप्रै"
+   ]
+  },
+  {
+   "id": "m_may",
+   "name": "मई की photos",
+   "suggest": "review",
+   "any": [
+    "\\bmay\\b",
+    "मई"
+   ]
+  },
+  {
+   "id": "m_jun",
+   "name": "जून की photos",
+   "suggest": "review",
+   "any": [
+    "\\bjune?\\b",
+    "जून"
+   ]
+  },
+  {
+   "id": "m_jul",
+   "name": "जुलाई की photos",
+   "suggest": "review",
+   "any": [
+    "\\bjuly?\\b",
+    "जुल"
+   ]
+  },
+  {
+   "id": "m_aug",
+   "name": "अगस्त की photos",
+   "suggest": "review",
+   "any": [
+    "\\baug(ust)?\\b",
+    "अग"
+   ]
+  },
+  {
+   "id": "m_sep",
+   "name": "सितंबर की photos",
+   "suggest": "review",
+   "any": [
+    "\\bsept?(ember)?\\b",
+    "सित"
+   ]
+  },
+  {
+   "id": "m_oct",
+   "name": "अक्टूबर की photos",
+   "suggest": "review",
+   "any": [
+    "\\boct(ober)?\\b",
+    "अक्टू|अक्तू"
+   ]
+  },
+  {
+   "id": "m_nov",
+   "name": "नवंबर की photos",
+   "suggest": "review",
+   "any": [
+    "\\bnov(ember)?\\b",
+    "नव"
+   ]
+  },
+  {
+   "id": "m_dec",
+   "name": "दिसंबर की photos",
+   "suggest": "review",
+   "any": [
+    "\\bdec(ember)?\\b",
+    "दिस"
    ]
   },
   {
@@ -87,7 +195,7 @@
   }
  ],
  "min_app": 5,
- "maxItems": 1000,
+ "maxItems": 600,
  "menu": [
   "More options",
   "Action overflow",

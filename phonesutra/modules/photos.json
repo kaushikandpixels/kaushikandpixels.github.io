@@ -1,0 +1,87 @@
+{
+ "id": "photos",
+ "name": "Google Photos",
+ "icon": "🖼",
+ "version": 1,
+ "packages": [
+  "com.google.android.apps.photos"
+ ],
+ "hint": "Search में Screenshots (या कोई album) खोलें",
+ "recoverable": true,
+ "warning": "हटी photo Photos के Bin में जाती है, और फ़ोन व cloud दोनों से हटती है।",
+ "item": {
+  "by": "desc",
+  "match": "^(photo|video|screenshot|motion photo|फ़ोटो|फोटो|वीडियो|स्क्रीनशॉट).*\\d",
+  "thumbs": true
+ },
+ "categories": [
+  {
+   "id": "video",
+   "name": "Videos",
+   "suggest": "review",
+   "any": [
+    "^(video|वीडियो)"
+   ]
+  },
+  {
+   "id": "shot",
+   "name": "Screenshots",
+   "suggest": "delete",
+   "any": [
+    "screenshot",
+    "स्क्रीनशॉट"
+   ]
+  },
+  {
+   "id": "old",
+   "name": "2024 और पुरानी",
+   "suggest": "review",
+   "any": [
+    "\\b20(0\\d|1\\d|2[0-4])\\b"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "review"
+  }
+ ],
+ "delete": [
+  {
+   "do": "longPress"
+  },
+  {
+   "do": "expect",
+   "any": [
+    "re:^1$",
+    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete",
+    "हटाएं",
+    "हटाएँ",
+    "मिटाएं",
+    "मिटाएँ",
+    "Bin",
+    "Trash",
+    "Move to bin",
+    "Move to trash",
+    "ट्रैश",
+    "बिन"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Move to bin",
+    "Move to trash",
+    "ट्रैश में ले जाएं",
+    "बिन में ले जाएं"
+   ],
+   "optional": true
+  }
+ ]
+}

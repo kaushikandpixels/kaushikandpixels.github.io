@@ -1,0 +1,92 @@
+{
+ "id": "bookmarks",
+ "name": "Chrome bookmarks",
+ "icon": "🔖",
+ "version": 1,
+ "packages": [
+  "com.android.chrome"
+ ],
+ "hint": "Chrome में ⋮ → Bookmarks → folder खोलें",
+ "recoverable": false,
+ "warning": "हटा bookmark sync वाले laptop से भी हटता है और वापस नहीं आता।",
+ "item": {
+  "by": "longClick",
+  "skip": "\\b\\d+ bookmarks?$"
+ },
+ "categories": [
+  {
+   "id": "local",
+   "name": "Local address",
+   "suggest": "delete",
+   "any": [
+    "localhost",
+    "\\b(127\\.0|192\\.168|10\\.\\d+)\\.\\d+"
+   ]
+  },
+  {
+   "id": "search",
+   "name": "Search के पन्ने",
+   "suggest": "delete",
+   "any": [
+    "google\\.[a-z.]+/search",
+    "google search"
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Shopping",
+   "suggest": "review",
+   "any": [
+    "amazon|flipkart|myntra|meesho"
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "suggest": "review",
+   "any": [
+    "youtube|youtu\\.be"
+   ]
+  },
+  {
+   "id": "study",
+   "name": "पढ़ाई और सरकारी",
+   "suggest": "keep",
+   "any": [
+    "upsc|ncert|drishti|vision|\\.gov\\.in|\\.nic\\.in|\\.ac\\.in"
+   ]
+  },
+  {
+   "id": "dev",
+   "name": "App और AI",
+   "suggest": "keep",
+   "any": [
+    "github|play\\.google|claude|chatgpt|openai|gemini"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "review"
+  }
+ ],
+ "delete": [
+  {
+   "do": "tap",
+   "in": "item",
+   "any": [
+    "re:^(options for|more options|.*विकल्प).*"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete",
+    "हटाएं",
+    "हटाएँ",
+    "मिटाएं",
+    "मिटाएँ"
+   ]
+  }
+ ]
+}

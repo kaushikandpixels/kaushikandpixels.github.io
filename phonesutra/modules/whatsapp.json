@@ -1,0 +1,94 @@
+{
+ "id": "whatsapp",
+ "name": "WhatsApp chats",
+ "icon": "💬",
+ "version": 1,
+ "packages": [
+  "com.whatsapp"
+ ],
+ "hint": "Chats वाली tab खुली रखें",
+ "recoverable": false,
+ "warning": "हटी chat वापस नहीं आती। WhatsApp ऐसे automation को मंज़ूरी नहीं देता, इसलिए कम-कम हटाएँ।",
+ "maxItems": 300,
+ "item": {
+  "by": "longClick",
+  "skip": "^(archived|meta ai|संग्रहीत)",
+  "volatile": [
+   "\\b\\d{1,2}:\\d{2}\\s?(am|pm)?\\b",
+   "\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
+   "^(yesterday|today|कल|आज|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$",
+   "^\\d{1,4}( unread messages?)?$"
+  ]
+ },
+ "categories": [
+  {
+   "id": "otp",
+   "name": "OTP और code",
+   "suggest": "delete",
+   "any": [
+    "\\b(otp|one[- ]time|verification code|ओटीपी)\\b"
+   ]
+  },
+  {
+   "id": "promo",
+   "name": "Offer और company",
+   "suggest": "delete",
+   "any": [
+    "\\b(offer|sale|discount|cashback|coupon|% off|loan|recharge|unsubscribe|shop now)\\b",
+    "ऑफ़र",
+    "छूट"
+   ]
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery",
+   "suggest": "delete",
+   "any": [
+    "\\b(delivered|out for delivery|courier|your order|shipment)\\b"
+   ]
+  },
+  {
+   "id": "unknown",
+   "name": "अनजान number",
+   "suggest": "review",
+   "any": [
+    "\\A\\+\\d[\\d ]{8,}"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "keep"
+  }
+ ],
+ "delete": [
+  {
+   "do": "longPress"
+  },
+  {
+   "do": "expect",
+   "any": [
+    "re:^1$",
+    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete chat",
+    "चैट मिटाएँ",
+    "चैट मिटाएं",
+    "चैट डिलीट करें"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete chat",
+    "चैट मिटाएँ",
+    "चैट मिटाएं",
+    "चैट डिलीट करें"
+   ]
+  }
+ ]
+}

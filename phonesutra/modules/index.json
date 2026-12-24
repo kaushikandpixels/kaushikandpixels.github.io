@@ -1,0 +1,40 @@
+{
+ "modules": [
+  {
+   "id": "photos",
+   "name": "Google Photos",
+   "version": 1,
+   "packages": [
+    "com.google.android.apps.photos"
+   ],
+   "file": "photos.json"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp chats",
+   "version": 1,
+   "packages": [
+    "com.whatsapp"
+   ],
+   "file": "whatsapp.json"
+  },
+  {
+   "id": "keep",
+   "name": "Keep notes",
+   "version": 1,
+   "packages": [
+    "com.google.android.keep"
+   ],
+   "file": "keep.json"
+  },
+  {
+   "id": "bookmarks",
+   "name": "Chrome bookmarks",
+   "version": 1,
+   "packages": [
+    "com.android.chrome"
+   ],
+   "file": "bookmarks.json"
+  }
+ ]
+}

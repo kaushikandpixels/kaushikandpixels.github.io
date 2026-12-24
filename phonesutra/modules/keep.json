@@ -1,0 +1,137 @@
+{
+ "id": "keep",
+ "name": "Keep notes",
+ "icon": "📝",
+ "version": 1,
+ "packages": [
+  "com.google.android.keep"
+ ],
+ "hint": "Notes की list खुली रखें",
+ "recoverable": true,
+ "warning": "हटे notes 7 दिन Keep के Trash में रहते हैं।",
+ "item": {
+  "by": "longClick",
+  "skip": "^(take a note|search your notes|नोट लें)"
+ },
+ "categories": [
+  {
+   "id": "otp",
+   "name": "OTP और code",
+   "suggest": "delete",
+   "any": [
+    "\\b(otp|one[- ]time|verification code|ओटीपी)\\b"
+   ]
+  },
+  {
+   "id": "secret",
+   "name": "Password / Bank",
+   "suggest": "keep",
+   "any": [
+    "\\b(password|passwd|pin|ifsc|account no|aadhaar|aadhar|pan)\\b",
+    "पासवर्ड",
+    "आधार",
+    "खाता"
+   ]
+  },
+  {
+   "id": "list",
+   "name": "सामान की list",
+   "suggest": "review",
+   "any": [
+    "\\b(milk|atta|sugar|grocery|sabzi|doodh|cheeni)\\b",
+    "दूध",
+    "आटा",
+    "चीनी",
+    "सब्ज़ी",
+    "सब्जी"
+   ]
+  },
+  {
+   "id": "study",
+   "name": "पढ़ाई",
+   "suggest": "keep",
+   "any": [
+    "\\b(upsc|syllabus|article \\d+|constitution|exam|tet|chapter)\\b",
+    "संविधान",
+    "परीक्षा",
+    "पाठ"
+   ]
+  },
+  {
+   "id": "work",
+   "name": "App और काम",
+   "suggest": "keep",
+   "any": [
+    "\\b(app|prompt|github|claude|chatgpt|gemini|version|idea|project)\\b"
+   ]
+  },
+  {
+   "id": "link",
+   "name": "सिर्फ link",
+   "suggest": "review",
+   "any": [
+    "https?://"
+   ]
+  },
+  {
+   "id": "tiny",
+   "name": "बहुत छोटे",
+   "suggest": "delete",
+   "any": [
+    "\\A.{0,12}\\Z"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "review"
+  }
+ ],
+ "delete": [
+  {
+   "do": "longPress"
+  },
+  {
+   "do": "expect",
+   "any": [
+    "re:^1$",
+    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete",
+    "हटाएं",
+    "हटाएँ",
+    "मिटाएं",
+    "मिटाएँ"
+   ],
+   "optional": true,
+   "last": true
+  },
+  {
+   "do": "tap",
+   "any": [
+    "More options",
+    "Action overflow",
+    "More",
+    "ज़्यादा विकल्प",
+    "अधिक विकल्प",
+    "और विकल्प"
+   ],
+   "optional": true
+  },
+  {
+   "do": "tap",
+   "any": [
+    "Delete",
+    "हटाएं",
+    "हटाएँ",
+    "मिटाएं",
+    "मिटाएँ"
+   ],
+   "optional": true
+  }
+ ]
+}

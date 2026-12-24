@@ -2,14 +2,14 @@
  "id": "whatsapp",
  "name": "WhatsApp chats",
  "icon": "💬",
- "version": 1,
+ "version": 2,
  "packages": [
   "com.whatsapp"
  ],
  "hint": "Chats वाली tab खुली रखें",
  "recoverable": false,
- "warning": "हटी chat वापस नहीं आती। WhatsApp ऐसे automation को मंज़ूरी नहीं देता, इसलिए कम-कम हटाएँ।",
- "maxItems": 300,
+ "warning": "हटी chat और साफ़ किया group वापस नहीं आता। Group से आप बाहर नहीं होंगे, सिर्फ़ उसके message और media हटेंगे।",
+ "maxItems": 1000,
  "item": {
   "by": "longClick",
   "skip": "^(archived|meta ai|संग्रहीत)",
@@ -48,6 +48,92 @@
    ]
   },
   {
+   "id": "print",
+   "name": "Print के लिए भेजे document",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "a^"
+   ]
+  },
+  {
+   "id": "shaadi",
+   "name": "Biodata और रिश्ते",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "(?<!\\p{L})(bio ?data|matrimonial|rishta|rishte|gotra|manglik|height|kundli)(?!\\p{L})",
+    "बायोडाटा|रिश्ता|रिश्ते|गोत्र|मांगलिक|कुंडली|वर चाहिए|वधू|विवाह"
+   ]
+  },
+  {
+   "id": "greet",
+   "name": "Good morning और नमस्ते",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "(?<!\\p{L})(good ?(morning|evening|night|afternoon)|gm|gn|suprabhat|namaste|radhe radhe|ram ram|jai shri krishna|happy (birthday|diwali|holi|new year))(?!\\p{L})",
+    "सुप्रभात|शुभ ?(प्रभात|रात्रि|संध्या)|नमस्ते|नमस्कार|राधे राधे|राम राम|जय श्री कृष्ण|शुभकामना"
+   ]
+  },
+  {
+   "id": "politics",
+   "name": "राजनीतिक posts",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "(?<!\\p{L})(modi|rahul|yogi|akhilesh|kejriwal|bjp|congress|aap|bsp|election|vote|voter|neta|sarkar|andolan|dharna|rally)(?!\\p{L})",
+    "मोदी|राहुल|योगी|अखिलेश|मायावती|केजरीवाल|भाजपा|कांग्रेस|सपा|बसपा|चुनाव|मतदान|नेता|सरकार|आंदोलन|धरना|रैली|विपक्ष"
+   ]
+  },
+  {
+   "id": "forward",
+   "name": "Forward किए message और video",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "forwarded|फ़ॉरवर्ड|फॉरवर्ड|अग्रेषित",
+    "शेयर करें|share (this|with)|youtu\\.?be|instagram\\.com|facebook\\.com|fb\\.watch"
+   ]
+  },
+  {
+   "id": "teacher",
+   "name": "School और नौकरी",
+   "suggest": "keep",
+   "any": [],
+   "peek": [
+    "(?<!\\p{L})(school|teacher|bsa|beo|brc|nprc|diksha|nipun|dbt|udise|mdm|attendance|training|pay ?slip|headmaster|principal|circular|samagra|basic shiksha|upsc|tet|exam)(?!\\p{L})",
+    "विद्यालय|शिक्षक|अध्यापक|शिक्षा|बेसिक|आदेश|प्रशिक्षण|उपस्थिति|वेतन|निपुण|दीक्षा|परीक्षा|जनगणना|बीएलओ|संकुल"
+   ]
+  },
+  {
+   "id": "talk",
+   "name": "Number save नहीं, पर बात हुई",
+   "suggest": "keep",
+   "any": [],
+   "peek": [
+    "a^"
+   ]
+  },
+  {
+   "id": "empty",
+   "name": "खाली chats",
+   "suggest": "delete",
+   "any": [],
+   "peek": [
+    "a^"
+   ]
+  },
+  {
+   "id": "group",
+   "name": "बाकी groups",
+   "suggest": "review",
+   "any": [],
+   "peek": [
+    "a^"
+   ]
+  },
+  {
    "id": "unknown",
    "name": "अनजान number",
    "suggest": "review",
@@ -68,27 +154,134 @@
   {
    "do": "expect",
    "any": [
-    "re:^1$",
-    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+    "{n}",
+    "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+    "re:^(selected|चुने गए):? ?{n}$"
    ]
   },
   {
    "do": "tap",
    "any": [
     "Delete chat",
+    "Delete chats",
     "चैट मिटाएँ",
     "चैट मिटाएं",
     "चैट डिलीट करें"
-   ]
+   ],
+   "menu": true
   },
   {
    "do": "tap",
    "any": [
     "Delete chat",
+    "Delete chats",
     "चैट मिटाएँ",
     "चैट मिटाएं",
     "चैट डिलीट करें"
    ]
   }
- ]
+ ],
+ "min_app": 5,
+ "menu": [
+  "More options",
+  "Action overflow",
+  "More",
+  "ज़्यादा विकल्प",
+  "ज़्यादा विकल्प",
+  "अधिक विकल्प",
+  "और विकल्प",
+  "More actions"
+ ],
+ "also": [
+  "Archived",
+  "संग्रहीत",
+  "संग्रहित",
+  "re:^(archived|संग्रह\\p{M}*त).*$"
+ ],
+ "peek": {
+  "unsure": [
+   "other",
+   "unknown"
+  ],
+  "group": "\\A[^\\n]+\\n(?:[^\\n]*\\n)?(~ ?)?[^\\n:]{1,30}: ",
+  "unread": "\\b\\d+ (unread|अपठित)|^\\d{1,4}$",
+  "groupHead": "group info|participants|\\bmembers\\b|सदस्य|ग्रुप|(^|\\n)[^\\n]+, [^\\n]+, [^\\n]+(\\n|$)"
+ },
+ "actions": {
+  "archive": [
+   {
+    "do": "longPress"
+   },
+   {
+    "do": "expect",
+    "any": [
+     "{n}",
+     "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+     "re:^(selected|चुने गए):? ?{n}$"
+    ]
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Archive chat",
+     "Archive chats",
+     "Archive",
+     "संग्रहित करें",
+     "चैट संग्रहित करें",
+     "re:^archive.*$"
+    ],
+    "menu": true
+   }
+  ],
+  "clear": [
+   {
+    "do": "open"
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Clear chat",
+     "चैट साफ़ करें",
+     "चैट साफ करें"
+    ],
+    "menu": true,
+    "optional": true,
+    "last": false
+   },
+   {
+    "do": "tap",
+    "any": [
+     "More options",
+     "Action overflow",
+     "More",
+     "ज़्यादा विकल्प",
+     "ज़्यादा विकल्प",
+     "अधिक विकल्प",
+     "और विकल्प",
+     "More actions"
+    ],
+    "optional": true
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Clear chat",
+     "चैट साफ़ करें",
+     "चैट साफ करें"
+    ],
+    "optional": true
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Clear chat",
+     "Clear chats",
+     "चैट साफ़ करें",
+     "चैट साफ करें",
+     "Clear",
+     "साफ़ करें"
+    ]
+   }
+  ]
+ }
 }

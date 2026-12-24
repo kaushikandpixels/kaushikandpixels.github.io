@@ -2,7 +2,7 @@
  "id": "bookmarks",
  "name": "Chrome bookmarks",
  "icon": "🔖",
- "version": 1,
+ "version": 2,
  "packages": [
   "com.android.chrome"
  ],
@@ -11,7 +11,10 @@
  "warning": "हटा bookmark sync वाले laptop से भी हटता है और वापस नहीं आता।",
  "item": {
   "by": "longClick",
-  "skip": "\\b\\d+ bookmarks?$"
+  "skip": "\\b\\d+ bookmarks?$",
+  "volatile": [
+   "^(.* options|options .*|.* विकल्प)$"
+  ]
  },
  "categories": [
   {
@@ -29,59 +32,159 @@
    "suggest": "delete",
    "any": [
     "google\\.[a-z.]+/search",
-    "google search"
+    "google search|- google खोज"
    ]
   },
   {
-   "id": "shop",
-   "name": "Shopping",
-   "suggest": "review",
-   "any": [
-    "amazon|flipkart|myntra|meesho"
-   ]
-  },
-  {
-   "id": "video",
-   "name": "Video",
-   "suggest": "review",
-   "any": [
-    "youtube|youtu\\.be"
-   ]
-  },
-  {
-   "id": "study",
-   "name": "पढ़ाई और सरकारी",
+   "id": "ai",
+   "name": "AI औज़ार",
    "suggest": "keep",
    "any": [
-    "upsc|ncert|drishti|vision|\\.gov\\.in|\\.nic\\.in|\\.ac\\.in"
+    "claude\\.ai|anthropic|chatgpt|openai|gemini\\.google|aistudio|perplexity|huggingface|midjourney|elevenlabs|heygen|suno|poe\\.com"
    ]
   },
   {
    "id": "dev",
-   "name": "App और AI",
+   "name": "App बनाना और code",
    "suggest": "keep",
    "any": [
-    "github|play\\.google|claude|chatgpt|openai|gemini"
+    "github|gitlab|stackoverflow|developer\\.|play\\.google\\.com/console|firebase|vercel|netlify|npmjs|w3schools|replit|codepen|android\\.com"
+   ]
+  },
+  {
+   "id": "study",
+   "name": "पढ़ाई और परीक्षा",
+   "suggest": "keep",
+   "any": [
+    "upsc|ncert|drishti|visionias|insightsonindia|byjus|unacademy|testbook|adda247|gradeup|wikipedia|khanacademy|diksha|\\.ac\\.in|\\.edu"
+   ]
+  },
+  {
+   "id": "job",
+   "name": "सरकारी form और नौकरी",
+   "suggest": "keep",
+   "any": [
+    "sarkari|rojgar|naukri|upessc|uppsc|ssc\\.|ibps|updeled|jobs?\\b|indeed|linkedin"
+   ]
+  },
+  {
+   "id": "gov",
+   "name": "सरकारी काम",
+   "suggest": "keep",
+   "any": [
+    "\\.gov\\.in|\\.nic\\.in|uidai|digilocker|passport|irctc|epfindia"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Bank और पैसे",
+   "suggest": "keep",
+   "any": [
+    "bank|sbi|icici|hdfc|paytm|phonepe|zerodha|groww|insurance|policybazaar"
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "ख़रीदारी",
+   "suggest": "review",
+   "any": [
+    "amazon|flipkart|myntra|meesho|ajio|snapdeal|olx|indiamart|jiomart"
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Video और मनोरंजन",
+   "suggest": "review",
+   "any": [
+    "youtube|youtu\\.be|netflix|hotstar|primevideo|jiocinema|mxplayer|spotify|gaana|jiosaavn"
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social media",
+   "suggest": "review",
+   "any": [
+    "facebook|instagram|twitter|\\bx\\.com|telegram|t\\.me|whatsapp|reddit|quora|pinterest"
+   ]
+  },
+  {
+   "id": "news",
+   "name": "ख़बरें",
+   "suggest": "review",
+   "any": [
+    "news|jagran|bhaskar|amarujala|ndtv|aajtak|thehindu|indianexpress|bbc|livehindustan"
+   ]
+  },
+  {
+   "id": "design",
+   "name": "Design, photo और font",
+   "suggest": "review",
+   "any": [
+    "canva|figma|dribbble|behance|unsplash|pexels|freepik|remove\\.bg|fonts?\\.|photopea"
+   ]
+  },
+  {
+   "id": "down",
+   "name": "Download और software",
+   "suggest": "review",
+   "any": [
+    "apkmirror|apkpure|softonic|filehippo|sourceforge|mediafire|mega\\.nz|drive\\.google|download"
+   ]
+  },
+  {
+   "id": "travel",
+   "name": "सफ़र",
+   "suggest": "review",
+   "any": [
+    "makemytrip|goibibo|booking\\.com|airbnb|redbus|oyorooms|maps\\.google|tripadvisor"
    ]
   },
   {
    "id": "other",
    "name": "बाकी",
-   "suggest": "review"
+   "suggest": "review",
+   "any": []
   }
  ],
  "delete": [
   {
+   "do": "longPress"
+  },
+  {
+   "do": "expect",
+   "any": [
+    "{n}",
+    "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+    "re:^(selected|चुने गए):? ?{n}$"
+   ]
+  },
+  {
+   "do": "tap",
+   "any": [
+    "id:selection_mode_delete_menu_id",
+    "re:^(delete|remove|हटाएं|हटाएँ|मिटाएं|मिटाएँ).*$"
+   ]
+  }
+ ],
+ "min_app": 5,
+ "maxItems": 1000,
+ "insights": [
+  "sites"
+ ],
+ "delete_alt": [
+  {
    "do": "tap",
    "in": "item",
    "any": [
-    "re:^(options for|more options|.*विकल्प).*"
+    "id:more",
+    "re:^(options .*|.* options)$"
    ]
   },
   {
    "do": "tap",
    "any": [
     "Delete",
+    "Remove",
     "हटाएं",
     "हटाएँ",
     "मिटाएं",

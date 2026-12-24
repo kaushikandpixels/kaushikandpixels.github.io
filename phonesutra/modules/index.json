@@ -3,38 +3,62 @@
   {
    "id": "photos",
    "name": "Google Photos",
-   "version": 1,
+   "version": 2,
    "packages": [
     "com.google.android.apps.photos"
    ],
+   "min_app": 5,
    "file": "photos.json"
   },
   {
    "id": "whatsapp",
    "name": "WhatsApp chats",
-   "version": 1,
+   "version": 2,
    "packages": [
     "com.whatsapp"
    ],
+   "min_app": 5,
    "file": "whatsapp.json"
   },
   {
    "id": "keep",
    "name": "Keep notes",
-   "version": 1,
+   "version": 2,
    "packages": [
     "com.google.android.keep"
    ],
+   "min_app": 5,
    "file": "keep.json"
+  },
+  {
+   "id": "drive",
+   "name": "Google Drive",
+   "version": 1,
+   "packages": [
+    "com.google.android.apps.docs"
+   ],
+   "min_app": 5,
+   "file": "drive.json"
   },
   {
    "id": "bookmarks",
    "name": "Chrome bookmarks",
-   "version": 1,
+   "version": 2,
    "packages": [
     "com.android.chrome"
    ],
+   "min_app": 5,
    "file": "bookmarks.json"
+  },
+  {
+   "id": "edge",
+   "name": "Edge favourites",
+   "version": 1,
+   "packages": [
+    "com.microsoft.emmx"
+   ],
+   "min_app": 5,
+   "file": "edge.json"
   }
  ]
 }

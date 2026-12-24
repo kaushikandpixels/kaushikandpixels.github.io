@@ -2,7 +2,7 @@
  "id": "photos",
  "name": "Google Photos",
  "icon": "🖼",
- "version": 1,
+ "version": 2,
  "packages": [
   "com.google.android.apps.photos"
  ],
@@ -53,8 +53,9 @@
   {
    "do": "expect",
    "any": [
-    "re:^1$",
-    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+    "{n}",
+    "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+    "re:^(selected|चुने गए):? ?{n}$"
    ]
   },
   {
@@ -71,7 +72,8 @@
     "Move to trash",
     "ट्रैश",
     "बिन"
-   ]
+   ],
+   "menu": true
   },
   {
    "do": "tap",
@@ -83,5 +85,17 @@
    ],
    "optional": true
   }
+ ],
+ "min_app": 5,
+ "maxItems": 1000,
+ "menu": [
+  "More options",
+  "Action overflow",
+  "More",
+  "ज़्यादा विकल्प",
+  "ज़्यादा विकल्प",
+  "अधिक विकल्प",
+  "और विकल्प",
+  "More actions"
  ]
 }

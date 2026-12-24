@@ -2,7 +2,7 @@
  "id": "keep",
  "name": "Keep notes",
  "icon": "📝",
- "version": 1,
+ "version": 2,
  "packages": [
   "com.google.android.keep"
  ],
@@ -24,26 +24,41 @@
   },
   {
    "id": "secret",
-   "name": "Password / Bank",
+   "name": "Password और Bank",
    "suggest": "keep",
    "any": [
-    "\\b(password|passwd|pin|ifsc|account no|aadhaar|aadhar|pan)\\b",
+    "(?<!\\p{L})(password|passwd|pwd|pin|ifsc|account no|a/c|aadhaar|aadhar|pan|login|user ?id|upi)(?!\\p{L})",
     "पासवर्ड",
     "आधार",
-    "खाता"
+    "बैंक खाता"
    ]
   },
   {
-   "id": "list",
-   "name": "सामान की list",
-   "suggest": "review",
+   "id": "god",
+   "name": "भगवान और भक्ति",
+   "suggest": "keep",
    "any": [
-    "\\b(milk|atta|sugar|grocery|sabzi|doodh|cheeni)\\b",
-    "दूध",
-    "आटा",
-    "चीनी",
-    "सब्ज़ी",
-    "सब्जी"
+    "(?<!\\p{L})(jai shri ram|shri ram|krishna|shiv|hanuman|bhagwan|bhajan|aarti|mantra|chalisa|geeta|gita|god|prayer|allah|quran|waheguru|om)(?!\\p{L})",
+    "भगवान|ईश्वर|प्रभु|परमात्मा|कृष्ण|श्री ?राम|जय राम|हनुमान|महादेव|शिव|देवी|माँ दुर्गा|भजन|आरती|मंत्र|चालीसा|गीता|भक्ति|प्रार्थना|मंदिर|अल्लाह|वाहेगुरु|ॐ"
+   ]
+  },
+  {
+   "id": "poem",
+   "name": "कविता और शायरी",
+   "suggest": "keep",
+   "shape": "poem",
+   "any": [
+    "(?<!\\p{L})(kavita|shayari|poem|poetry|ghazal|sher)(?!\\p{L})",
+    "कविता|शायरी|ग़ज़ल|गजल|मुक्तक|दोहा|शेर अर्ज़"
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "प्रकृति",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(nature|river|forest|tree|trees|mountain|rain|flower|flowers|birds?|environment)(?!\\p{L})",
+    "प्रकृति|पेड़|पौध|जंगल|नदी|पहाड़|फूल|पक्षी|चिड़िया|बारिश|पर्यावरण|धरती|आकाश|सूरज|हरियाली"
    ]
   },
   {
@@ -51,10 +66,45 @@
    "name": "पढ़ाई",
    "suggest": "keep",
    "any": [
-    "\\b(upsc|syllabus|article \\d+|constitution|exam|tet|chapter)\\b",
-    "संविधान",
-    "परीक्षा",
-    "पाठ"
+    "(?<!\\p{L})(upsc|syllabus|article \\d+|constitution|exam|tet|chapter|ncert|history|polity|geography|teacher|pedagogy|notes)(?!\\p{L})",
+    "संविधान|परीक्षा|पाठ|इतिहास|भूगोल|राजनीति|शिक्षा|शिक्षक|विज्ञान|गणित|अध्याय"
+   ]
+  },
+  {
+   "id": "list",
+   "name": "सामान की list",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(milk|atta|sugar|grocery|sabzi|doodh|cheeni|chawal|dal|tel|soap|shampoo)(?!\\p{L})",
+    "(?<!\\p{L})(दूध|आटा|चीनी|सब्ज़ी|सब्जी|चावल|दाल|तेल|साबुन|मसाला)(?!\\p{L})"
+   ]
+  },
+  {
+   "id": "money",
+   "name": "हिसाब और पैसे",
+   "suggest": "review",
+   "any": [
+    "(₹|\\brs\\.?|\\binr)\\s?\\d",
+    "(?<!\\p{L})(emi|loan|udhaar|udhar|salary|rent|kharcha|hisab|bill)(?!\\p{L})",
+    "उधार|खर्च|हिसाब|किराया|वेतन|किस्त"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "सेहत",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(doctor|medicine|tablet|bp|sugar level|hospital|yoga|diet|dose|dawai)(?!\\p{L})",
+    "दवा|डॉक्टर|अस्पताल|योग|इलाज|बुखार|नुस्खा"
+   ]
+  },
+  {
+   "id": "todo",
+   "name": "करने वाले काम",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(to ?do|task|remind|meeting|deadline|karna hai|pending)(?!\\p{L})",
+    "करना है|काम बाकी|याद रखना"
    ]
   },
   {
@@ -62,7 +112,27 @@
    "name": "App और काम",
    "suggest": "keep",
    "any": [
-    "\\b(app|prompt|github|claude|chatgpt|gemini|version|idea|project)\\b"
+    "(?<!\\p{L})(apps?|prompt|github|claude|chatgpt|gemini|version|idea|project|extension|play store|apk)(?!\\p{L})",
+    "प्रोजेक्ट|ऐप"
+   ]
+  },
+  {
+   "id": "contact",
+   "name": "Number और पता",
+   "suggest": "review",
+   "any": [
+    "(?<!\\d)(\\+91[ -]?)?[6-9]\\d{4}[ -]?\\d{5}(?!\\d)",
+    "(?<!\\p{L})(address|pincode)(?!\\p{L})",
+    "पता :|पिन कोड"
+   ]
+  },
+  {
+   "id": "quote",
+   "name": "विचार",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(quotes?|motivation|suvichar|success|life)(?!\\p{L})",
+    "विचार|सफलता|प्रेरणा|जीवन|सुविचार|अनमोल"
    ]
   },
   {
@@ -94,8 +164,9 @@
   {
    "do": "expect",
    "any": [
-    "re:^1$",
-    "re:^1 (selected|item selected|चुना गया|चुनी गई|आइटम चुना गया).*$"
+    "{n}",
+    "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+    "re:^(selected|चुने गए):? ?{n}$"
    ]
   },
   {
@@ -107,31 +178,115 @@
     "मिटाएं",
     "मिटाएँ"
    ],
-   "optional": true,
-   "last": true
-  },
-  {
-   "do": "tap",
-   "any": [
-    "More options",
-    "Action overflow",
-    "More",
-    "ज़्यादा विकल्प",
-    "अधिक विकल्प",
-    "और विकल्प"
-   ],
-   "optional": true
-  },
-  {
-   "do": "tap",
-   "any": [
-    "Delete",
-    "हटाएं",
-    "हटाएँ",
-    "मिटाएं",
-    "मिटाएँ"
-   ],
-   "optional": true
+   "menu": true
   }
- ]
+ ],
+ "min_app": 5,
+ "maxItems": 1000,
+ "menu": [
+  "More options",
+  "Action overflow",
+  "More",
+  "ज़्यादा विकल्प",
+  "ज़्यादा विकल्प",
+  "अधिक विकल्प",
+  "और विकल्प",
+  "More actions"
+ ],
+ "pinned": [
+  "Pinned",
+  "पिन किए गए",
+  "पिन किया गया",
+  "पिन की गई"
+ ],
+ "others": [
+  "Others",
+  "अन्य",
+  "दूसरे"
+ ],
+ "drawer": [
+  "Open navigation drawer",
+  "Open drawer",
+  "Navigation menu",
+  "Menu",
+  "नेविगेशन ड्रॉअर खोलें",
+  "नेविगेशन मेन्यू"
+ ],
+ "drawerSkip": "^(google keep|keep|notes|reminders|labels|edit|create new label|archive|trash|deleted|settings|help.*|send app feedback|नोट|रिमाइंडर|लेबल|बदलाव करें|नया लेबल.*|संग्रह.*|ट्रैश|सेटिंग|सहायता.*)$",
+ "insights": [
+  "topics",
+  "merge",
+  "pins",
+  "passwords"
+ ],
+ "actions": {
+  "label": [
+   {
+    "do": "longPress"
+   },
+   {
+    "do": "expect",
+    "any": [
+     "{n}",
+     "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+     "re:^(selected|चुने गए):? ?{n}$"
+    ]
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Add label",
+     "Add labels",
+     "Change labels",
+     "Label",
+     "Labels",
+     "लेबल जोड़ें",
+     "लेबल बदलें",
+     "लेबल",
+     "re:^(add|change|edit)? ?labels?$"
+    ],
+    "menu": true
+   },
+   {
+    "do": "type"
+   },
+   {
+    "do": "tap",
+    "list": true,
+    "any": [
+     "{label}",
+     "re:^(create|\\+ ?create|बनाएं|बनाएँ|नया).*{label}.*$",
+     "re:.*[“\"']{label}[”\"'].*"
+    ]
+   },
+   {
+    "do": "back"
+   }
+  ],
+  "unpin": [
+   {
+    "do": "longPress"
+   },
+   {
+    "do": "expect",
+    "any": [
+     "{n}",
+     "re:^{n} (selected|items? selected|चुना गया|चुनी गई|चुने गए|आइटम चुने? गए?|आइटम चुना गया).*$",
+     "re:^(selected|चुने गए):? ?{n}$"
+    ]
+   },
+   {
+    "do": "tap",
+    "any": [
+     "Unpin",
+     "Unpin note",
+     "Unpin notes",
+     "अनपिन करें",
+     "re:^unpin.*$",
+     "re:.*(पिन हटा|अनपिन).*"
+    ],
+    "menu": true
+   }
+  ]
+ }
 }

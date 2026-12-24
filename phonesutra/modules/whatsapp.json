@@ -2,7 +2,7 @@
  "id": "whatsapp",
  "name": "WhatsApp chats",
  "icon": "💬",
- "version": 2,
+ "version": 3,
  "packages": [
   "com.whatsapp"
  ],
@@ -12,15 +12,34 @@
  "maxItems": 1000,
  "item": {
   "by": "longClick",
-  "skip": "^(archived|meta ai|संग्रहीत)",
+  "skip": "filter, ?.*, ?(un)?selected|^(archived|meta ai|संग्रहीत)|\\(You\\)",
   "volatile": [
+   "^.* (picture|status\\. \\d+ new updates?)(, disappearing messages on)?$",
+   "^.*, group profile icon(, disappearing messages on)?$",
+   "^[^\\n]* की प्रोफ़ाइल फ़ोटो$",
+   "^\\d{1,2} \\p{L}+,? \\d{4}$",
    "\\b\\d{1,2}:\\d{2}\\s?(am|pm)?\\b",
    "\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
    "^(yesterday|today|कल|आज|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$",
-   "^\\d{1,4}( unread messages?)?$"
+   "^\\d{1,4}( unread messages?)?$",
+   "^muted$"
   ]
  },
  "categories": [
+  {
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "keep",
+   "any": []
+  },
+  {
+   "id": "pinned",
+   "name": "Pin की हुई",
+   "suggest": "keep",
+   "any": [
+    "(?m)^pinned chat$"
+   ]
+  },
   {
    "id": "otp",
    "name": "OTP और code",
@@ -30,13 +49,47 @@
    ]
   },
   {
-   "id": "promo",
-   "name": "Offer और company",
-   "suggest": "delete",
+   "id": "health",
+   "name": "डॉक्टर और जाँच",
+   "suggest": "keep",
    "any": [
-    "\\b(offer|sale|discount|cashback|coupon|% off|loan|recharge|unsubscribe|shop now)\\b",
-    "ऑफ़र",
-    "छूट"
+    "(?<!\\p{L})(hospital|pathology|path ?lab|path ?kind|diagnostic|clinic|medical|pharmacy|patient|dr\\.?|doctor|max id|refer(red)? by|report_\\w*|pet ct|dietic\\w*)(?!\\p{L})",
+    "अस्पताल|जाँच रिपोर्ट|मरीज"
+   ],
+   "peek": [
+    "(?<!\\p{L})(report|patient|medicine|doctor|hospital|tablet|dose)(?!\\p{L})",
+    "दवा|डॉक्टर|अस्पताल|जाँच"
+   ]
+  },
+  {
+   "id": "teacher",
+   "name": "School और नौकरी",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(school|teachers?|bsa|beo|brc|nprc|arp|fln|nipun|diksha|udise|mdm|b\\.?ed|btc|supervis\\w*|superwis\\w*|coo?rdinator|clerk|principal|census\\w*|jangan\\w*|jangar\\w*|attendance|ups|ps|scout)(?!\\p{L})",
+    "विद्यालय|शिक्षक|शिक्षा|अध्यापक|न्याय पंचायत|जनगणना|अटेंडेंस|उपस्थिति|आदेश|प्रशिक्षण|निपुण|गुरुजी|संकुल|बीएलओ"
+   ],
+   "peek": [
+    "(?<!\\p{L})(school|teacher|bsa|beo|brc|nprc|diksha|nipun|dbt|udise|mdm|attendance|training|pay ?slip|headmaster|principal|circular|samagra|basic shiksha|upsc|tet|exam)(?!\\p{L})",
+    "विद्यालय|शिक्षक|अध्यापक|शिक्षा|बेसिक|आदेश|प्रशिक्षण|उपस्थिति|वेतन|निपुण|दीक्षा|परीक्षा|जनगणना|बीएलओ|संकुल"
+   ]
+  },
+  {
+   "id": "govt",
+   "name": "सरकारी सूचना",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(egov|digilocker|uidai|aadhaar service|income tax|epfo|umang|mygov)(?!\\p{L})",
+    "प्रिय आवेदक|प्रमाण पत्र|आवेदन संख्या"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Bank, बिल और insurance",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(bank|sbi|icici|hdfc|axis|paytm|phonepe|google pay|navi|credit card|debit card|bill (reminders?|payments?)|insurance|premium|policy|lic|upi|cheq|money|loan|emi|wealth|ytm|pre-approved)(?!\\p{L})",
+    "बैंक|किस्त"
    ]
   },
   {
@@ -44,23 +97,64 @@
    "name": "Delivery",
    "suggest": "delete",
    "any": [
-    "\\b(delivered|out for delivery|courier|your order|shipment)\\b"
+    "(?<!\\p{L})(shadowfax|shiprocket|delhivery|ekart|blue ?dart|out for delivery|delivered by|your order|track your|arriving today|shipment|courier)(?!\\p{L})"
+   ]
+  },
+  {
+   "id": "promo",
+   "name": "Company और offer",
+   "suggest": "delete",
+   "any": [
+    "(?m)^(hi|hello|hey|dear|hii)[ !,].{0,30}(,|!|customer|member)",
+    "(?<!\\p{L})(offer|sale|discount|cashback|coupon|% off|buy \\d get|free across|workshop|webinar|register now|last seats|limited|upgrade|introducing|plan|subscription|pass subscription|celebration club|points|netflix|flipkart|amazon|lenskart|myntra|testbook|urban company|astrotalk|cars24|vehicleinfo|suspended)(?!\\p{L})",
+    "ऑफ़र|छूट"
+   ]
+  },
+  {
+   "id": "mine",
+   "name": "आपका भेजा app वाला message",
+   "suggest": "review",
+   "any": [
+    "मेरी (नई|पहली) app|मेरी पहली App"
+   ]
+  },
+  {
+   "id": "festival",
+   "name": "त्योहार की बधाई पर ख़त्म",
+   "suggest": "delete",
+   "any": [
+    "दीपावली|दीवाली|दीपोत्सव|होली की|नव ?वर्ष|शुभकामना|लक्ष्मी जी की कृपा|राखी",
+    "(?<!\\p{L})(happy (diwali|holi|new year|birthday))(?!\\p{L})"
    ]
   },
   {
    "id": "print",
    "name": "Print के लिए भेजे document",
    "suggest": "delete",
-   "any": [],
+   "any": [
+    "\\A\\+\\d[^\\n]*\\n[\\s\\S]*\\.(pdf|docx?|pptx?|xlsx?)\\b",
+    "\\A[^\\n]*\\b(print|xerox|cyber|photo ?copy|csc|jan seva)\\b"
+   ],
    "peek": [
     "a^"
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "जान-पहचान में भेजी file",
+   "suggest": "review",
+   "any": [
+    "\\.(pdf|docx?|pptx?|xlsx?)\\b"
    ]
   },
   {
    "id": "shaadi",
    "name": "Biodata और रिश्ते",
    "suggest": "delete",
-   "any": [],
+   "any": [
+    "सपरिवार|शुभ विवाह|शुभ अवसर पर",
+    "(?<!\\p{L})(bio ?data|rishta|matrimonial)(?!\\p{L})"
+   ],
    "peek": [
     "(?<!\\p{L})(bio ?data|matrimonial|rishta|rishte|gotra|manglik|height|kundli)(?!\\p{L})",
     "बायोडाटा|रिश्ता|रिश्ते|गोत्र|मांगलिक|कुंडली|वर चाहिए|वधू|विवाह"
@@ -90,20 +184,13 @@
    "id": "forward",
    "name": "Forward किए message और video",
    "suggest": "delete",
-   "any": [],
+   "any": [
+    "youtube\\.com|youtu\\.be|instagram\\.com|fb\\.watch|facebook\\.com",
+    "group invite"
+   ],
    "peek": [
     "forwarded|फ़ॉरवर्ड|फॉरवर्ड|अग्रेषित",
     "शेयर करें|share (this|with)|youtu\\.?be|instagram\\.com|facebook\\.com|fb\\.watch"
-   ]
-  },
-  {
-   "id": "teacher",
-   "name": "School और नौकरी",
-   "suggest": "keep",
-   "any": [],
-   "peek": [
-    "(?<!\\p{L})(school|teacher|bsa|beo|brc|nprc|diksha|nipun|dbt|udise|mdm|attendance|training|pay ?slip|headmaster|principal|circular|samagra|basic shiksha|upsc|tet|exam)(?!\\p{L})",
-    "विद्यालय|शिक्षक|अध्यापक|शिक्षा|बेसिक|आदेश|प्रशिक्षण|उपस्थिति|वेतन|निपुण|दीक्षा|परीक्षा|जनगणना|बीएलओ|संकुल"
    ]
   },
   {
@@ -125,6 +212,32 @@
    ]
   },
   {
+   "id": "shop",
+   "name": "दुकान और सेवा",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(store|shop|repair|dairy|photographer|studio|tailor|electric\\w*|plumber|mechanic|garage|service|traders?|enterprises?|salon|pvt|limited|ltd)(?!\\p{L})",
+    "दुकान"
+   ]
+  },
+  {
+   "id": "call",
+   "name": "सिर्फ़ call हुई",
+   "suggest": "review",
+   "any": [
+    "(?m)^(silenced |missed )?(voice|video) (call|message.*)$",
+    "कॉल$"
+   ]
+  },
+  {
+   "id": "small",
+   "name": "ok, thanks, sticker पर ख़त्म",
+   "suggest": "review",
+   "any": [
+    "(?m)\\A[^\\n]+\\n(ok(ay|y sir)?|thank(s| ?you)?[^\\n]{0,14}|welcome|wlcm|hi|hmm|ji|haan|huh|sticker|photo|location|this message was deleted|[^\\n]*reacted [^\\n]*|[^\\p{L}\\p{N}\\n]{1,24})\\.?(\\n|\\Z)"
+   ]
+  },
+  {
    "id": "group",
    "name": "बाकी groups",
    "suggest": "review",
@@ -140,11 +253,6 @@
    "any": [
     "\\A\\+\\d[\\d ]{8,}"
    ]
-  },
-  {
-   "id": "other",
-   "name": "बाकी",
-   "suggest": "keep"
   }
  ],
  "delete": [
@@ -201,9 +309,11 @@
  "peek": {
   "unsure": [
    "other",
-   "unknown"
+   "unknown",
+   "call",
+   "small"
   ],
-  "group": "\\A[^\\n]+\\n(?:[^\\n]*\\n)?(~ ?)?[^\\n:]{1,30}: ",
+  "group": "(?m)^(~ ?)?[^\\n:]{1,40}: ?$|^announcements$|^Announcements$|^[^\\n]+, Community$",
   "unread": "\\b\\d+ (unread|अपठित)|^\\d{1,4}$",
   "groupHead": "group info|participants|\\bmembers\\b|सदस्य|ग्रुप|(^|\\n)[^\\n]+, [^\\n]+, [^\\n]+(\\n|$)"
  },
@@ -283,5 +393,21 @@
     ]
    }
   ]
- }
+ },
+ "tours": [
+  {
+   "chip": [
+    "re:^groups filter.*",
+    "re:^groups?, ?.*selected$",
+    "Groups",
+    "ग्रुप"
+   ],
+   "back": [
+    "re:^all filter.*",
+    "All",
+    "सभी"
+   ],
+   "group": true
+  }
+ ]
 }

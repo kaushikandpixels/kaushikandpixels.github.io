@@ -2,7 +2,7 @@
  "id": "keep",
  "name": "Keep notes",
  "icon": "📝",
- "version": 2,
+ "version": 3,
  "packages": [
   "com.google.android.keep"
  ],
@@ -11,72 +11,113 @@
  "warning": "हटे notes 7 दिन Keep के Trash में रहते हैं।",
  "item": {
   "by": "longClick",
-  "skip": "^(take a note|search your notes|नोट लें)"
+  "skip": "^(take a note|search your notes|नोट लें)",
+  "meta": "^(pinned note\\. ?)?((text|list|drawing|audio|image|photo) note\\.|पिन)"
  },
  "categories": [
   {
-   "id": "otp",
-   "name": "OTP और code",
+   "id": "other",
+   "name": "बाकी",
+   "suggest": "review",
+   "any": []
+  },
+  {
+   "id": "empty",
+   "name": "खाली notes",
    "suggest": "delete",
    "any": [
-    "\\b(otp|one[- ]time|verification code|ओटीपी)\\b"
+    "\\A(empty note\\.?)?\\s*\\Z"
    ]
   },
   {
    "id": "secret",
-   "name": "Password और Bank",
+   "name": "🔐 Password, key और bank",
    "suggest": "keep",
    "any": [
-    "(?<!\\p{L})(password|passwd|pwd|pin|ifsc|account no|a/c|aadhaar|aadhar|pan|login|user ?id|upi)(?!\\p{L})",
-    "पासवर्ड",
-    "आधार",
-    "बैंक खाता"
+    "(?<!\\S)(?=\\S*[A-Za-z])(?=\\S*\\d)(?=\\S*[@$%^*!~|])(?!https?:)(?![\\w.+-]+@[\\w-]+\\.\\w)\\S{8,}",
+    "(?-i:(?<![\\w/=.?&-])(?=[^\\s/]{9,}(?![^\\s]))(?=[^\\s]*[a-z])(?=[^\\s]*[A-Z])(?=[^\\s]*\\d)(?=[^\\s]*[^\\w\\s.,:;()'\\\"-])(?!https?:)(?!www\\.)[^\\s/]+)",
+    "(?<![\\w/])(gsk_|sk-|ghp_|github_pat_|AIza|AQ\\.|kp_|xox[bp]-)[\\w.-]{12,}",
+    "(?<![\\p{L}\\d/])\\p{L}{3,}[@#$!]\\d{2,}(?![\\w.])",
+    "(?<!\\p{L})(password|passwd|pwd|passkey|passcode|ifsc|swift bic|account no|a/c no|pan no|user ?id|upi id|api key|token)(?!\\p{L})",
+    "पासवर्ड|बैंक खाता"
    ]
   },
   {
-   "id": "god",
-   "name": "भगवान और भक्ति",
-   "suggest": "keep",
+   "id": "code",
+   "name": "Code और commands",
+   "suggest": "review",
    "any": [
-    "(?<!\\p{L})(jai shri ram|shri ram|krishna|shiv|hanuman|bhagwan|bhajan|aarti|mantra|chalisa|geeta|gita|god|prayer|allah|quran|waheguru|om)(?!\\p{L})",
-    "भगवान|ईश्वर|प्रभु|परमात्मा|कृष्ण|श्री ?राम|जय राम|हनुमान|महादेव|शिव|देवी|माँ दुर्गा|भजन|आरती|मंत्र|चालीसा|गीता|भक्ति|प्रार्थना|मंदिर|अल्लाह|वाहेगुरु|ॐ"
+    "<!DOCTYPE|<html|</\\w+>|```|function ?\\(|\\bconst \\w+ =|pip install|npm |git clone|https?://(localhost|127\\.|192\\.168)|wss?://"
    ]
   },
   {
    "id": "poem",
-   "name": "कविता और शायरी",
+   "name": "कविता",
    "suggest": "keep",
-   "shape": "poem",
+   "any": [],
+   "shape": "poem"
+  },
+  {
+   "id": "link",
+   "name": "सिर्फ link",
+   "suggest": "review",
    "any": [
-    "(?<!\\p{L})(kavita|shayari|poem|poetry|ghazal|sher)(?!\\p{L})",
-    "कविता|शायरी|ग़ज़ल|गजल|मुक्तक|दोहा|शेर अर्ज़"
+    "\\A\\s*https?://\\S+\\s*(\\n+link preview.*)?\\Z"
    ]
   },
   {
-   "id": "nature",
-   "name": "प्रकृति",
+   "id": "prompt",
+   "name": "AI prompt और app के काम",
    "suggest": "keep",
    "any": [
-    "(?<!\\p{L})(nature|river|forest|tree|trees|mountain|rain|flower|flowers|birds?|environment)(?!\\p{L})",
-    "प्रकृति|पेड़|पौध|जंगल|नदी|पहाड़|फूल|पक्षी|चिड़िया|बारिश|पर्यावरण|धरती|आकाश|सूरज|हरियाली"
+    "\\A.?(you are|act as|तुम एक|आप एक)\\b.{0,250}(expert|developer|architect|आर्किटेक्ट|विशेषज्ञ|डेवलप)",
+    "(?<!\\p{L})(prompts?|chatgpt|claude|gemini|github|apk|play store|play console|mcp|web ?app|firebase|flutter|android studio|backlog|stable diffusion)(?!\\p{L})"
+   ]
+  },
+  {
+   "id": "links",
+   "name": "Link वाले",
+   "suggest": "review",
+   "any": [
+    "https?://"
+   ]
+  },
+  {
+   "id": "build",
+   "name": "घर बनाने और बिजली का सामान",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(inch|elbow|socket|tee|cement|bajri|bajarfut|reta|qtl|mcb|amp|kva|tape|pipe|wire|gypsum|tiles|union|brass|concealed|gear|channel clip|battery|geyser)(?!\\p{L})",
+    "ईंट|सीमेंट|सरिया|पाइप"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "सेहत और दवा",
+   "suggest": "keep",
+   "any": [
+    "\\d ?(mg|ml|/ ?\\d+d)\\b",
+    "(?<!\\p{L})(doctor|medicine|med|tablet|capsule|antibiotic|hospital|yoga|mudra|diet|protein|calories|gym|workout|vitamin|patient|ayurved\\w*|pain)(?!\\p{L})",
+    "दवा|डॉक्टर|अस्पताल|योग|इलाज|बुखार|नुस्खा|आयुर्वेद|अश्वगंधा"
+   ]
+  },
+  {
+   "id": "school",
+   "name": "School और बच्चे",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(school|students?|teachers?|class|nipun|fln|bsa|beo|brc|udise|mdm|attendance|library|lesson|tlm|smc|census|roll no|children|kids)(?!\\p{L})",
+    "विद्यालय|बच्चों|कक्षा|शिक्षण|प्रशिक्षण|निपुण|शिक्षक|जनगणना|अभिभावक|नामांकन|पाठ योजना"
    ]
   },
   {
    "id": "study",
-   "name": "पढ़ाई",
+   "name": "पढ़ाई और परीक्षा",
    "suggest": "keep",
    "any": [
-    "(?<!\\p{L})(upsc|syllabus|article \\d+|constitution|exam|tet|chapter|ncert|history|polity|geography|teacher|pedagogy|notes)(?!\\p{L})",
-    "संविधान|परीक्षा|पाठ|इतिहास|भूगोल|राजनीति|शिक्षा|शिक्षक|विज्ञान|गणित|अध्याय"
-   ]
-  },
-  {
-   "id": "list",
-   "name": "सामान की list",
-   "suggest": "review",
-   "any": [
-    "(?<!\\p{L})(milk|atta|sugar|grocery|sabzi|doodh|cheeni|chawal|dal|tel|soap|shampoo)(?!\\p{L})",
-    "(?<!\\p{L})(दूध|आटा|चीनी|सब्ज़ी|सब्जी|चावल|दाल|तेल|साबुन|मसाला)(?!\\p{L})"
+    "(?<!\\p{L})(upsc|uptet|ctet|tet|ncert|exam|ias|pcs|optional|polity|geography|history|economics?|constitution|chapter|test series|vocabulary|grammar|culture|psychology|qualitative|hypothesis|unacademy|testbook|essay|pedagogy|mnemonics)(?!\\p{L})",
+    "संविधान|परीक्षा|इतिहास|भूगोल|अर्थव्यवस्था|राजव्यवस्था|व्याकरण|निबंध|पर्यायवाची|विलोम|श्लोक",
+    "(?m)(^\\d+\\. ?[A-D]\\.?$\\n?){4,}"
    ]
   },
   {
@@ -84,18 +125,45 @@
    "name": "हिसाब और पैसे",
    "suggest": "review",
    "any": [
-    "(₹|\\brs\\.?|\\binr)\\s?\\d",
-    "(?<!\\p{L})(emi|loan|udhaar|udhar|salary|rent|kharcha|hisab|bill)(?!\\p{L})",
+    "(₹|\\brs\\.?|\\binr)\\s?\\d|\\d ?(₹|rupaye)",
+    "(?<!\\p{L})(emi|loan|udhaar|udhar|salary|kharcha|hisab|budget|mutual fund|lic|namkaran)(?!\\p{L})",
     "उधार|खर्च|हिसाब|किराया|वेतन|किस्त"
    ]
   },
   {
-   "id": "health",
-   "name": "सेहत",
+   "id": "shop",
+   "name": "ख़रीदारी और कपड़े",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(clothes|clothing|shirt|jeans|shoes|xl|xxl|dupatte?|kurta|deo|perfume|shampoo|laptop|ram|ssd|shopping|saman|amazon|flipkart)(?!\\p{L})",
+    "कपड़े|खरीद|सामान|आटा|दूध|चीनी|साबुन|सुपारी|हल्दी"
+   ]
+  },
+  {
+   "id": "story",
+   "name": "कहानी और किताब के idea",
    "suggest": "keep",
    "any": [
-    "(?<!\\p{L})(doctor|medicine|tablet|bp|sugar level|hospital|yoga|diet|dose|dawai)(?!\\p{L})",
-    "दवा|डॉक्टर|अस्पताल|योग|इलाज|बुखार|नुस्खा"
+    "(?<!\\p{L})(story idea|book idea|sci-?fi|plot|once upon a time|novel idea|character)(?!\\p{L})",
+    "कहानी"
+   ]
+  },
+  {
+   "id": "watch",
+   "name": "किताब, film और गाने",
+   "suggest": "review",
+   "any": [
+    "(?<!\\p{L})(movies?|films?|web ?series|songs?|music|singer|album|netflix|books?|novel|summary|selected text from|documentary|podcast)(?!\\p{L})",
+    "फ़िल्म|फिल्म|गाना|गाने|किताब|पुस्तक|उपन्यास"
+   ]
+  },
+  {
+   "id": "idea",
+   "name": "Idea और business",
+   "suggest": "keep",
+   "any": [
+    "(?<!\\p{L})(ideas?|startup|business|logo|brand|marketing|instagram|youtube|facebook account|company)(?!\\p{L})",
+    "योजना"
    ]
   },
   {
@@ -103,58 +171,67 @@
    "name": "करने वाले काम",
    "suggest": "review",
    "any": [
-    "(?<!\\p{L})(to ?do|task|remind|meeting|deadline|karna hai|pending)(?!\\p{L})",
-    "करना है|काम बाकी|याद रखना"
+    "(?<!\\p{L})(to-?do|work list|pending|task|remind(er)?|meeting|deadline|complaint)(?!\\p{L})",
+    "करना है"
    ]
   },
   {
-   "id": "work",
-   "name": "App और काम",
+   "id": "trip",
+   "name": "घूमना",
    "suggest": "keep",
    "any": [
-    "(?<!\\p{L})(apps?|prompt|github|claude|chatgpt|gemini|version|idea|project|extension|play store|apk)(?!\\p{L})",
-    "प्रोजेक्ट|ऐप"
+    "(?<!\\p{L})(trip|travel|tour|hotel|flight|train)(?!\\p{L})",
+    "यात्रा"
    ]
   },
   {
    "id": "contact",
-   "name": "Number और पता",
+   "name": "Number, email और पता",
    "suggest": "review",
    "any": [
     "(?<!\\d)(\\+91[ -]?)?[6-9]\\d{4}[ -]?\\d{5}(?!\\d)",
-    "(?<!\\p{L})(address|pincode)(?!\\p{L})",
-    "पता :|पिन कोड"
+    "[\\w.+-]+@[\\w-]+\\.\\w+",
+    "(?<!\\p{L})(address|pincode)(?!\\p{L})"
    ]
   },
   {
-   "id": "quote",
-   "name": "विचार",
-   "suggest": "keep",
-   "any": [
-    "(?<!\\p{L})(quotes?|motivation|suvichar|success|life)(?!\\p{L})",
-    "विचार|सफलता|प्रेरणा|जीवन|सुविचार|अनमोल"
-   ]
-  },
-  {
-   "id": "link",
-   "name": "सिर्फ link",
+   "id": "letter",
+   "name": "चिट्ठी और शुभकामना",
    "suggest": "review",
    "any": [
-    "https?://"
+    "\\A(to|dear|respected|hi|hello|hey)\\b[^\\n]{0,30},?\\s*\\n",
+    "(?<!\\p{L})(regards|happy (birthday|new year|diwali|holi)|congratulations)(?!\\p{L})",
+    "सेवा में|महोदय|महोदया|निवेदन|मंगलकामना|जन्मदिन की"
    ]
   },
   {
-   "id": "tiny",
-   "name": "बहुत छोटे",
-   "suggest": "delete",
+   "id": "god",
+   "name": "भगवान और भक्ति",
+   "suggest": "keep",
    "any": [
-    "\\A.{0,12}\\Z"
+    "(?<!\\p{L})(प्रभु|ईश्वर|भगवान|कृष्ण|राधा|राम|शिव|महादेव|हनुमान|गणेश|दुर्गा|मंत्र|भजन|आरती|भक्ति|krishna|radha|shiv|mahadev|bhagwan|prabhu|mantra|rudraksh)(?!\\p{L})|ॐ"
    ]
   },
   {
-   "id": "other",
-   "name": "बाकी",
-   "suggest": "review"
+   "id": "frag",
+   "name": "✍️ अधूरी पंक्तियाँ",
+   "suggest": "review",
+   "any": [],
+   "shape": "frag"
+  },
+  {
+   "id": "thought",
+   "name": "अपनी बातें और विचार",
+   "suggest": "keep",
+   "any": [],
+   "shape": "thought"
+  },
+  {
+   "id": "short",
+   "name": "छोटी-छोटी बातें",
+   "suggest": "review",
+   "any": [],
+   "shape": "short"
   }
  ],
  "delete": [
@@ -181,7 +258,7 @@
    "menu": true
   }
  ],
- "min_app": 5,
+ "min_app": 6,
  "maxItems": 1000,
  "menu": [
   "More options",
@@ -214,10 +291,11 @@
  ],
  "drawerSkip": "^(google keep|keep|notes|reminders|labels|edit|create new label|archive|trash|deleted|settings|help.*|send app feedback|नोट|रिमाइंडर|लेबल|बदलाव करें|नया लेबल.*|संग्रह.*|ट्रैश|सेटिंग|सहायता.*)$",
  "insights": [
-  "topics",
   "merge",
   "pins",
-  "passwords"
+  "passwords",
+  "poems",
+  "frags"
  ],
  "actions": {
   "label": [

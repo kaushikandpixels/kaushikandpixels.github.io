@@ -13,7 +13,7 @@
   {
    "id": "whatsapp",
    "name": "WhatsApp chats",
-   "version": 2,
+   "version": 3,
    "packages": [
     "com.whatsapp"
    ],
@@ -23,11 +23,11 @@
   {
    "id": "keep",
    "name": "Keep notes",
-   "version": 2,
+   "version": 3,
    "packages": [
     "com.google.android.keep"
    ],
-   "min_app": 5,
+   "min_app": 6,
    "file": "keep.json"
   },
   {

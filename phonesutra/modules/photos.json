@@ -2,7 +2,7 @@
  "id": "photos",
  "name": "Google Photos",
  "icon": "🖼",
- "version": 3,
+ "version": 4,
  "packages": [
   "com.google.android.apps.photos"
  ],
@@ -194,8 +194,8 @@
    "optional": true
   }
  ],
- "min_app": 5,
- "maxItems": 600,
+ "min_app": 8,
+ "maxItems": 1000,
  "menu": [
   "More options",
   "Action overflow",

@@ -3,11 +3,11 @@
   {
    "id": "photos",
    "name": "Google Photos",
-   "version": 3,
+   "version": 4,
    "packages": [
     "com.google.android.apps.photos"
    ],
-   "min_app": 5,
+   "min_app": 8,
    "file": "photos.json"
   },
   {

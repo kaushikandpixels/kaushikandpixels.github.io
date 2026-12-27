@@ -1,0 +1,13 @@
+{
+ "kaushikandpixels_apps": 1,
+ "how": "Phone Sutra reads this file. When any app gets a new version, its AI updates version or test_version here, with get pointing to where the APK or store page is.",
+ "apps": [
+  {"id": "phonesutra", "name": "Phone Sutra", "version": "1.0.8", "test_version": "1.0.8", "get": "https://drive.google.com/drive/search?q=PhoneSutra-1.0.8"},
+  {"id": "sortsutra", "name": "Sort Sutra AI", "version": "", "test_version": "", "get": "https://play.google.com/store/apps/details?id=com.sortsutra.app"},
+  {"id": "prana", "name": "Prana Music", "version": "", "test_version": "", "get": "https://play.google.com/store/apps/details?id=com.kaushiklabs.prana"},
+  {"id": "keyboard", "name": "Sutra Keyboard AI", "version": "", "test_version": "", "get": ""},
+  {"id": "omnibridge", "name": "OmniBridge", "version": "", "test_version": "", "get": ""},
+  {"id": "formautomapper", "name": "FormAutoMapper", "version": "2.5.1", "test_version": "", "get": ""},
+  {"id": "bodhiloop", "name": "BodhiLoop AI", "version": "", "test_version": "", "get": ""}
+ ]
+}

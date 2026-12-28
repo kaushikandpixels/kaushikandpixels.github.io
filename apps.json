@@ -5,44 +5,44 @@
   {
    "id": "phonesutra",
    "name": "Phone Sutra",
-   "version": "1.0.9",
+   "version": "1.0.12",
    "test_version": "",
-   "get": "https://drive.google.com/drive/search?q=PhoneSutra-1.0.9"
+   "get": "https://drive.google.com/drive/search?q=PhoneSutra-1.0.12"
   },
   {
    "id": "sortsutra",
    "name": "Sort Sutra AI",
-   "version": "",
-   "test_version": "",
+   "version": "2.32",
+   "test_version": "2.37.0",
    "get": "https://play.google.com/store/apps/details?id=com.sortsutra.app"
   },
   {
    "id": "prana",
    "name": "Prana Music",
    "version": "",
-   "test_version": "",
+   "test_version": "1.4",
    "get": "https://play.google.com/store/apps/details?id=com.kaushiklabs.prana"
   },
   {
    "id": "keyboard",
    "name": "Sutra Keyboard AI",
-   "version": "",
+   "version": "0.1.61",
    "test_version": "",
-   "get": ""
+   "get": "https://drive.google.com/drive/search?q=SutraKeyboard-0.1.61"
   },
   {
    "id": "omnibridge",
    "name": "OmniBridge",
-   "version": "",
+   "version": "2.6.8",
    "test_version": "",
-   "get": ""
+   "get": "https://drive.google.com/drive/search?q=OmniBridge-AI-2.6.8"
   },
   {
    "id": "formautomapper",
    "name": "FormAutoMapper",
-   "version": "2.5.1",
+   "version": "2.6",
    "test_version": "",
-   "get": ""
+   "get": "https://drive.google.com/drive/search?q=FormAutoMapper-2.6"
   },
   {
    "id": "bodhiloop",
@@ -57,6 +57,14 @@
    "version": "1.0.3",
    "test_version": "",
    "get": "https://drive.google.com/drive/search?q=LifeSutra-1.0.3"
+  },
+  {
+   "id": "sarkariform",
+   "name": "Sarkari Form Sutra AI",
+   "match": "sarkari ?form|form ?sutra",
+   "version": "0.3.3",
+   "test_version": "",
+   "get": "https://drive.google.com/drive/search?q=SarkariFormSutraAI-0.3.3"
   }
  ]
 }
